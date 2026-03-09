@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US">
+  <info>
+    <title>Multidisciplinary Digital Publishing Institute - Chicago (author-date)</title>
+    <title-short>MDPI Chicago</title-short>
+    <id>http://www.zotero.org/styles/mdpi-chicago-author-date</id>
+    <link href="http://www.zotero.org/styles/mdpi-chicago-author-date" rel="self"/>
+    <link href="http://www.zotero.org/styles/chicago-author-date" rel="template"/>
+    <link href="https://www.mdpi.com/authors/references" rel="documentation"/>
+    <link href="https://mdpi-res.com/data/the-mdpi-chicago-reference-list-and-citations-style-guide-v9-2025.12-online.pdf" rel="documentation"/>
+    <author>
+      <name>MDPI Style Helper</name>
+    </author>
+    <category citation-format="author-date"/>
+    <category field="generic-base"/>
+    <summary>MDPI Chicago style for Humanities and Social Sciences journals (author-date). Based on The MDPI Chicago Reference List and Citations Style Guide v9 (2025).</summary>
+    <updated>2025-12-01T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+
+  <!-- LOCALE OVERRIDES -->
+  <locale xml:lang="en">
+    <terms>
+      <term name="editor" form="short">
+        <single>ed.</single>
+        <multiple>eds.</multiple>
+      </term>
+      <term name="translator" form="short">trans.</term>
+      <term name="edition" form="short">ed.</term>
+      <term name="no date">n.d.</term>
+      <term name="accessed">accessed on</term>
+      <term name="presented at">Paper presented at the</term>
+    </terms>
+  </locale>
+
+  <!-- ============================================================
+       MACROS
+       ============================================================ -->
+
+  <!-- CONTRIBUTORS (bibliography) -->
+  <macro name="contributors">
+    <names variable="author">
+      <name name-as-sort-order="first" and="text" sort-separator=", " initialize-with=". " delimiter=", " delimiter-precedes-last="always" et-al-min="11" et-al-use-first="10"/>
+      <label form="short" prefix=", "/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+        <text macro="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <!-- CONTRIBUTORS SHORT (in-text citation) -->
+  <macro name="contributors-short">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", " et-al-min="3" et-al-use-first="1"/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+        <text macro="title-short"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <!-- YEAR (bibliography - appears right after author) -->
+  <macro name="date-issued">
+    <choose>
+      <if variable="issued">
+        <group>
+          <date variable="issued">
+            <date-part name="year"/>
+          </date>
+          <text variable="year-suffix"/>
+        </group>
+      </if>
+      <else-if variable="status">
+        <text variable="status" text-case="capitalize-first"/>
+      </else-if>
+      <else>
+        <text term="no date"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- YEAR (in-text citation) -->
+  <macro name="date-issued-citation">
+    <choose>
+      <if variable="issued">
+        <group>
+          <date variable="issued">
+            <date-part name="year"/>
+          </date>
+          <text variable="year-suffix"/>
+        </group>
+      </if>
+      <else-if variable="status">
+        <text variable="status" text-case="lowercase"/>
+      </else-if>
+      <else>
+        <text term="no date"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- TITLE -->
+  <macro name="title">
+    <choose>
+      <!-- Books, reports, theses => italic title -->
+      <if type="bill book graphic legal_case legislation motion_picture report song thesis" match="any">
+        <text variable="title" font-style="italic"/>
+      </if>
+      <!-- Journal articles, chapters => non-italic title -->
+      <else>
+        <text variable="title"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- TITLE SHORT (for in-text fallback when no author) -->
+  <macro name="title-short">
+    <choose>
+      <if type="bill book graphic legal_case legislation motion_picture report song thesis" match="any">
+        <text variable="title" form="short" font-style="italic"/>
+      </if>
+      <else>
+        <text variable="title" form="short"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- EDITOR / TRANSLATOR (for chapter-in-book style) -->
+  <macro name="secondary-contributors">
+    <choose>
+      <if type="chapter paper-conference entry-dictionary entry-encyclopedia" match="any">
+        <group>
+          <names variable="editor" prefix="Edited by ">
+            <name and="text" initialize-with=". " delimiter=", "/>
+          </names>
+          <names variable="translator" prefix=". Translated by ">
+            <name and="text" initialize-with=". " delimiter=", "/>
+          </names>
+        </group>
+      </if>
+      <else>
+        <names variable="editor" prefix=". Edited by ">
+          <name and="text" initialize-with=". " delimiter=", "/>
+        </names>
+        <names variable="translator" prefix=". Translated by ">
+          <name and="text" initialize-with=". " delimiter=", "/>
+        </names>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- CONTAINER TITLE (journal name, book title for chapters) -->
+  <macro name="container-title">
+    <choose>
+      <if type="chapter paper-conference entry-dictionary entry-encyclopedia" match="any">
+        <group prefix="In ">
+          <text variable="container-title" font-style="italic"/>
+        </group>
+      </if>
+      <else-if type="article-journal article-magazine article-newspaper" match="any">
+        <text variable="container-title" font-style="italic"/>
+      </else-if>
+      <else>
+        <text variable="container-title"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- EDITION -->
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal"/>
+          <text term="edition" form="short"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- VOLUME (for journals: bold) -->
+  <macro name="volume-journal">
+    <text variable="volume" font-weight="bold"/>
+  </macro>
+
+  <!-- ISSUE -->
+  <macro name="issue-journal">
+    <text variable="issue"/>
+  </macro>
+
+  <!-- LOCATORS (pages) -->
+  <macro name="locators">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper" match="any">
+        <!-- Journal: Volume: Pages -->
+        <group>
+          <text macro="volume-journal"/>
+          <text macro="issue-journal" prefix=" "/>
+          <text variable="page" prefix=": "/>
+        </group>
+      </if>
+      <else-if type="chapter paper-conference entry-dictionary entry-encyclopedia" match="any">
+        <group>
+          <text variable="volume" prefix="vol. "/>
+          <text variable="page" prefix=", pp. "/>
+        </group>
+      </else-if>
+      <else-if type="book" match="any">
+        <group delimiter=". ">
+          <text variable="number-of-volumes" suffix=" vols."/>
+        </group>
+      </else-if>
+    </choose>
+  </macro>
+
+  <!-- PUBLISHER -->
+  <macro name="publisher">
+    <choose>
+      <if type="thesis">
+        <group delimiter=", ">
+          <text variable="genre"/>
+          <text variable="publisher"/>
+          <text variable="publisher-place"/>
+        </group>
+      </if>
+      <else-if type="paper-conference speech" match="any">
+        <group delimiter=", ">
+          <text variable="event" prefix="Paper presented at the "/>
+          <text variable="publisher-place"/>
+        </group>
+      </else-if>
+      <else>
+        <group delimiter=": ">
+          <text variable="publisher-place"/>
+          <text variable="publisher"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- ACCESS (DOI / URL) -->
+  <macro name="access">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix="https://doi.org/"/>
+      </if>
+      <else-if variable="URL">
+        <group>
+          <text value="Available online: "/>
+          <text variable="URL"/>
+          <group prefix=" (" suffix=")">
+            <text term="accessed"/>
+            <date variable="accessed" prefix=" ">
+              <date-part name="day" suffix=" "/>
+              <date-part name="month" suffix=" "/>
+              <date-part name="year"/>
+            </date>
+          </group>
+        </group>
+      </else-if>
+    </choose>
+  </macro>
+
+  <!-- SORT KEY macros -->
+  <macro name="sort-key">
+    <text macro="contributors" suffix=" "/>
+    <text macro="date-issued" suffix=" "/>
+    <text variable="title"/>
+  </macro>
+
+  <!-- ============================================================
+       CITATION (in-text)
+       ============================================================ -->
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" disambiguate-add-names="true" disambiguate-add-givenname="true" givenname-disambiguation-rule="primary-name" collapse="year">
+    <sort>
+      <key macro="contributors-short"/>
+      <key macro="date-issued-citation" sort="ascending"/>
+    </sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", ">
+        <group delimiter=" ">
+          <text macro="contributors-short"/>
+          <text macro="date-issued-citation"/>
+        </group>
+        <group>
+          <label variable="locator" form="short"/>
+          <text variable="locator" prefix=" "/>
+        </group>
+      </group>
+    </layout>
+  </citation>
+
+  <!-- ============================================================
+       BIBLIOGRAPHY (reference list)
+       ============================================================ -->
+  <bibliography hanging-indent="true" et-al-min="11" et-al-use-first="10" entry-spacing="0" subsequent-author-substitute="———">
+    <sort>
+      <key macro="contributors"/>
+      <key macro="date-issued"/>
+      <key variable="title"/>
+    </sort>
+    <layout suffix=".">
+      <!-- Author. Year. -->
+      <group delimiter=". ">
+        <text macro="contributors"/>
+        <text macro="date-issued"/>
+
+        <!-- ARTICLE-JOURNAL -->
+        <choose>
+          <if type="article-journal article-magazine" match="any">
+            <group delimiter=". ">
+              <text macro="title"/>
+              <group>
+                <text macro="container-title" suffix=" "/>
+                <text macro="locators"/>
+              </group>
+              <text macro="access"/>
+            </group>
+          </if>
+
+          <!-- ARTICLE-NEWSPAPER -->
+          <else-if type="article-newspaper">
+            <group delimiter=". ">
+              <text macro="title"/>
+              <text macro="container-title"/>
+              <date variable="issued">
+                <date-part name="month" suffix=" "/>
+                <date-part name="day"/>
+              </date>
+              <text macro="edition"/>
+              <text macro="access"/>
+            </group>
+          </else-if>
+
+          <!-- BOOK -->
+          <else-if type="book" match="any">
+            <group delimiter=". ">
+              <text macro="title"/>
+              <text macro="edition"/>
+              <text macro="secondary-contributors"/>
+              <text macro="locators"/>
+              <text macro="publisher"/>
+              <text macro="access"/>
+            </group>
+          </else-if>
+
+          <!-- CHAPTER / PAPER-CONFERENCE / ENTRY -->
+          <else-if type="chapter paper-conference entry-dictionary entry-encyclopedia" match="any">
+            <group delimiter=". ">
+              <text macro="title"/>
+              <group>
+                <text macro="container-title"/>
+                <text macro="secondary-contributors" prefix=". "/>
+                <text macro="locators" prefix=", "/>
+              </group>
+              <text macro="edition"/>
+              <text macro="publisher"/>
+              <text macro="access"/>
+            </group>
+          </else-if>
+
+          <!-- THESIS -->
+          <else-if type="thesis">
+            <group delimiter=". ">
+              <text macro="title"/>
+              <text macro="publisher"/>
+              <text macro="access"/>
+            </group>
+          </else-if>
+
+          <!-- REPORT / PATENT / STANDARD -->
+          <else-if type="report patent" match="any">
+            <group delimiter=". ">
+              <text macro="title"/>
+              <group delimiter=", ">
+                <text variable="genre"/>
+                <text variable="number"/>
+              </group>
+              <text macro="publisher"/>
+              <text macro="access"/>
+            </group>
+          </else-if>
+
+          <!-- SPEECH / PRESENTATION -->
+          <else-if type="speech" match="any">
+            <group delimiter=". ">
+              <text macro="title"/>
+              <text macro="publisher"/>
+              <date variable="issued">
+                <date-part name="day" suffix=" "/>
+                <date-part name="month" suffix=" "/>
+                <date-part name="year"/>
+              </date>
+              <text macro="access"/>
+            </group>
+          </else-if>
+
+          <!-- WEBPAGE / POST / POST-WEBLOG -->
+          <else-if type="webpage post post-weblog" match="any">
+            <group delimiter=". ">
+              <text macro="title"/>
+              <text macro="container-title"/>
+              <text macro="access"/>
+            </group>
+          </else-if>
+
+          <!-- MOTION PICTURE / BROADCAST / SONG -->
+          <else-if type="motion_picture broadcast song" match="any">
+            <group delimiter=". ">
+              <text macro="title"/>
+              <text macro="publisher"/>
+              <text macro="access"/>
+            </group>
+          </else-if>
+
+          <!-- LEGAL CASE -->
+          <else-if type="legal_case" match="any">
+            <group delimiter=". ">
+              <text macro="title"/>
+              <text variable="authority"/>
+              <text variable="number"/>
+              <date variable="issued">
+                <date-part name="day" suffix=" "/>
+                <date-part name="month" suffix=" "/>
+                <date-part name="year"/>
+              </date>
+            </group>
+          </else-if>
+
+          <!-- SOFTWARE -->
+          <else-if type="software" match="any">
+            <group delimiter=". ">
+              <text macro="title"/>
+              <text variable="version" prefix="Version "/>
+              <text macro="publisher"/>
+              <text macro="access"/>
+            </group>
+          </else-if>
+
+          <!-- DEFAULT / FALLBACK -->
+          <else>
+            <group delimiter=". ">
+              <text macro="title"/>
+              <text macro="container-title"/>
+              <text macro="locators"/>
+              <text macro="secondary-contributors"/>
+              <text macro="publisher"/>
+              <text macro="access"/>
+            </group>
+          </else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>
